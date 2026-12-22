@@ -4,6 +4,7 @@ const menu = document.getElementById('navbarNavAltMarkup');
 
 // Highlight the navbar link for the section on screen
 function highlight() {
+  if (!sections.length) return; // project pages have no sections
   let current = '';
   sections.forEach(section => {
     if (section.getBoundingClientRect().top <= window.innerHeight / 3) current = section.id;

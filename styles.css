@@ -97,7 +97,7 @@ h1, h4, h5{
   scroll-margin-top: 56px; /*Stops the navbar from covering the section title*/
 }
 
-.AboutHeader, .ProjectHeader, .BlogHeader, .ContactHeader{
+.AboutHeader, .ProjectHeader, .ContactHeader{
   border-bottom: 1px solid var(--line);
   padding-bottom: 12px;
   margin-bottom: 24px;
@@ -271,7 +271,7 @@ footer .Copyright{
   padding: 32px 0 8px;
 }
 
-/*Gives the page enough length for Blog and Contact to scroll to the top*/
+/*Gives the page enough length for Contact to scroll to the top*/
 #contact{
   min-height: calc(100vh - 138px);
 }
