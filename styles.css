@@ -1,0 +1,233 @@
+/*---------- Colours and spacing: change them here ----------*/
+:root{
+  --background: #ffffff;
+  --text: #1a1a1a;
+  --navy: #14285a;
+  --muted: #4a5266;
+  --line: #d5dbe8;
+  --tint: #f2f5fb;
+  --page-width: 920px;  /*Smaller number = bigger left and right margins*/
+}
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  background-color: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  line-height: 1.65;
+}
+
+a{
+  text-decoration: none;
+  color: inherit;
+}
+
+h1, h4, h5{
+  color: var(--navy);
+}
+
+/*Centred column used by the navbar, every section and the footer*/
+.Wrap{
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding-left: 28px;
+  padding-right: 28px;
+}
+
+/*---------- Navbar ----------*/
+.navbar{
+  background-color: var(--background);
+  border-bottom: 1px solid var(--line);
+}
+
+.navbar > .Wrap{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-light .navbar-brand,
+.navbar-light .navbar-brand:hover{
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.navbar-light .navbar-nav .nav-link{
+  color: var(--text);
+}
+
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link.active{
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+
+@media (min-width: 768px){
+  .navbar-expand-md .navbar-nav{
+    gap: 12px;
+  }
+}
+
+@media (max-width: 767.98px){
+  /*The dropdown floats over the page, so closing it doesn't shift the sections*/
+  .navbar .navbar-collapse{
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--background);
+    border-bottom: 1px solid var(--line);
+    padding: 0 28px 8px;
+  }
+}
+
+/*---------- Sections ----------*/
+.Section{
+  padding-top: 56px;
+  padding-bottom: 32px;
+  scroll-margin-top: 56px; /*Stops the navbar from covering the section title*/
+}
+
+.AboutHeader, .ExperienceHeader, .ProjectHeader, .BlogHeader, .ContactHeader{
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+}
+
+/*---------- Name and About ----------*/
+#about{
+  padding-top: 80px;
+}
+
+.AboutHeader h1{
+  font-size: clamp(44px, 8vw, 72px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.Education{
+  color: var(--muted);
+  font-size: 1.15rem;
+  margin-top: 8px;
+}
+
+.AboutContent a{
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/*---------- Experience ----------*/
+.Timeline{
+  font-style: italic;
+  color: var(--muted);
+}
+
+.ExperienceContent .Description{
+  padding-bottom: 12px;
+}
+
+/*---------- Projects ----------*/
+.ProjectContent{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 24px;
+}
+
+.ProjectBox{
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  overflow-wrap: anywhere;
+}
+
+.ProjectBox h5{
+  font-size: 1.15rem;
+}
+
+.ProjectBox .Description{
+  color: var(--muted);
+}
+
+.Skills{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.SubSkill{
+  background-color: var(--tint);
+  color: var(--navy);
+  border-radius: 8px;
+  padding: 0 8px;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.Demo p{
+  display: inline-block;
+  border: 1px solid var(--navy);
+  border-radius: 20px;
+  color: var(--navy);
+  margin: 0 8px 0 0;
+}
+
+.Demo a{
+  display: block;
+  padding: 4px 14px;
+}
+
+.Demo p:hover{
+  background-color: var(--navy);
+  color: #ffffff;
+}
+
+/*---------- Contact ----------*/
+.ContactContent{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.email, .linkedin, .github{
+  flex: 1 1 240px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.email:hover, .linkedin:hover, .github:hover{
+  background-color: var(--tint);
+}
+
+.ContactContent a{
+  color: var(--navy);
+}
+
+.icon{
+  font-size: 48px;
+}
+
+/*---------- Footer ----------*/
+footer .Copyright{
+  text-align: center;
+  color: var(--muted);
+  padding: 32px 0 8px;
+}
+
+/*Gives the page enough length for Blog and Contact to scroll to the top*/
+#contact{
+  min-height: calc(100vh - 138px);
+}

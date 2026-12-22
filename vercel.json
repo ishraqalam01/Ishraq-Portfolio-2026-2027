@@ -1,0 +1,10 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/About", "destination": "/#about" },
+    { "source": "/Experience", "destination": "/#experience" },
+    { "source": "/Projects", "destination": "/#projects" },
+    { "source": "/Blog", "destination": "/#blog" },
+    { "source": "/Contact", "destination": "/#contact" }
+  ]
+}
