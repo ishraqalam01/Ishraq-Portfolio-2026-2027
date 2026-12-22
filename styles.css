@@ -97,7 +97,7 @@ h1, h4, h5{
   scroll-margin-top: 56px; /*Stops the navbar from covering the section title*/
 }
 
-.AboutHeader, .ExperienceHeader, .ProjectHeader, .BlogHeader, .ContactHeader{
+.AboutHeader, .ProjectHeader, .BlogHeader, .ContactHeader{
   border-bottom: 1px solid var(--line);
   padding-bottom: 12px;
   margin-bottom: 24px;
@@ -126,43 +126,87 @@ h1, h4, h5{
   text-decoration: underline;
 }
 
-/*---------- Experience ----------*/
-.Timeline{
-  font-style: italic;
-  color: var(--muted);
-}
-
-.ExperienceContent .Description{
-  padding-bottom: 12px;
-}
-
-/*---------- Projects ----------*/
-.ProjectContent{
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+/*---------- Project cards ----------*/
+.ProjectList{
+  display: flex;
+  flex-direction: column;
   gap: 24px;
 }
 
-.ProjectBox{
+.ProjectCard{
+  display: flex;
+  align-items: center;
+  gap: 28px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 24px;
   padding: 24px;
-  overflow-wrap: anywhere;
 }
 
-.ProjectBox h5{
-  font-size: 1.15rem;
+.ProjectText{
+  flex: 1;
+  min-width: 0;
 }
 
-.ProjectBox .Description{
+.ProjectCard h3{
+  color: var(--navy);
+  font-size: 1.25rem;
+}
+
+.ProjectCard p{
   color: var(--muted);
+}
+
+.ProjectLink{
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.ProjectLink:hover{
+  text-decoration: underline;
+}
+
+.ProjectCard img{
+  width: 38%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background-color: var(--tint);
+  border-radius: 14px;
+}
+
+/*Phones: image goes on top of the text*/
+@media (max-width: 700px){
+  .ProjectCard{
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .ProjectCard img{
+    width: 100%;
+  }
+}
+
+/*---------- Individual project pages ----------*/
+.ProjectPage{
+  padding-top: 40px;
+}
+
+.ProjectPage h1{
+  margin: 16px 0 24px;
+}
+
+.ProjectPage img{
+  display: block;
+  max-width: 100%;
+  max-height: 480px;
+  margin: 0 auto 24px;
+  border-radius: 14px;
 }
 
 .Skills{
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
 }
 
 .SubSkill{
@@ -174,20 +218,20 @@ h1, h4, h5{
   font-size: 0.875rem;
 }
 
-.Demo p{
-  display: inline-block;
+.Links{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.Links a{
   border: 1px solid var(--navy);
   border-radius: 20px;
   color: var(--navy);
-  margin: 0 8px 0 0;
-}
-
-.Demo a{
-  display: block;
   padding: 4px 14px;
 }
 
-.Demo p:hover{
+.Links a:hover{
   background-color: var(--navy);
   color: #ffffff;
 }
