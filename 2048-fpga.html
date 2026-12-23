@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>2048 FPGA Game - Ishraq Alam</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" type="image/ico" href="/images/favicon.ico">
+</head>
+
+<body>
+  <!--Navbar: stays at the top of the screen-->
+  <nav class="navbar navbar-expand-md navbar-light sticky-top">
+    <div class="Wrap">
+      <a class="navbar-brand" href="/">Ishraq Alam</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+        aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+        <div class="navbar-nav">
+          <a class="nav-link" href="/#projects">Projects</a>
+          <a class="nav-link" href="/#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="Wrap ProjectPage">
+    <a href="/#projects">&larr; All projects</a>
+    <h1>2048 FPGA Game</h1>
+    <img src="/images/fpga-2048-fig1.jpg" alt="FPGA 2048">
+
+    <h3>Overview</h3>
+    <p>Tanmay Paramekanti and I created an interactive 2048 FPGA game on the DE1-SoC FPGA Board using Verilog. The game consists of a 4x4 grid, where users move squares with powers of 2 up, down, left, and right. It can be played on a VGA display with a keyboard using the WASD keys to move, and KEY[0] for reset. LEDR[9:6] shows the keys pressed on the keyboard, and LEDR[1:0] shows the game state. Squares with the same value merge into each other and increase the new square value and score by the next power of 2. The objective of the game is to continue shifting the squares until you create a square that has the value 2048! The game is lost when there are no more available moves, and must be reset to play again.</p>
+
+    <h3>Verilog Module Descriptions</h3>
+<div class="TableWrap">
+  <table>
+    <tr><th>Module</th><th>Description</th></tr>
+    <tr><td>transpose.v</td><td>Move Game Logic - Transposes the grid across the main diagonal</td></tr>
+    <tr><td>flip.v</td><td>Move Game Logic - Flips the grid across a vertical centre line</td></tr>
+    <tr><td>compact.v</td><td>Move Game Logic - Removes the space between non-zero squares</td></tr>
+    <tr><td>combine.v</td><td>Move Game Logic - Compares adjacent squares and increments the value for the same squares</td></tr>
+    <tr><td>endChecker.v</td><td>Identifies if a game has any empty squares, whether any square has the value 2048, and if the game has been lost</td></tr>
+    <tr><td>keyboardcontroller.v and inputcontroller.v</td><td>Handles input coming from the PS/2 keyboard (WASD) and game reset</td></tr>
+    <tr><td>movecontroller.v</td><td>Determines and applies the order of transpose, flip, compact, combine for handling up, down, left, right movement to grid</td></tr>
+    <tr><td>gamecontroller.v</td><td>Instantiates game modules and uses an FSM to control logic before VGA upload</td></tr>
+    <tr><td>gridmemory.v</td><td>4-bit registers to store each square's value</td></tr>
+    <tr><td>scoreCalc.v and scoreconversion.v</td><td>Accumulator and register for updating total score and Double Dabble Algorithm to convert binary score to BCD for VGA display</td></tr>
+    <tr><td>random.v</td><td>Pseudo-random square placement for new 2 squares after a move using a linear feedback shift register</td></tr>
+    <tr><td>validitychecker.v</td><td>Compares stored grid with new grid using a comparator with XOR logic</td></tr>
+    <tr><td>init.v</td><td>Produces an initialized grid with random square placement when the game is reset</td></tr>
+    <tr><td>gamestatefsm.v</td><td>An FSM that determines the state of the current game: INIT, WIN, LOSS, PLAYING</td></tr>
+    <tr><td>render.v</td><td>Displays the MIF files for score, square values, and three backgrounds depending on the game state, and values from game logic modules on the VGA Display Monitor</td></tr>
+  </table>
+</div>
+
+<h3>Game Controls</h3>
+<div class="TableWrap">
+  <table>
+    <tr><th>Input</th><th>Control</th></tr>
+    <tr><td>KEY[0]</td><td>Full game reset and board init with randomly placed squares</td></tr>
+    <tr><td>W (Keyboard)</td><td>Move full grid up</td></tr>
+    <tr><td>A (Keyboard)</td><td>Move full grid left</td></tr>
+    <tr><td>S (Keyboard)</td><td>Move full grid down</td></tr>
+    <tr><td>D (Keyboard)</td><td>Move full grid right</td></tr>
+  </table>
+</div>
+
+    <div class="Links">
+      <a href="https://drive.google.com/file/d/16oQkRXPL3QL2N-bf1URzZ3Dsbr4tZ_DZ/view?usp=sharing" target="_blank">Presentation</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="Copyright">
+      <p>&copy; 2026 Ishraq Alam</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/script.js"></script>
+</body>
+
+</html>

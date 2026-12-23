@@ -275,3 +275,9 @@ footer .Copyright{
 #contact{
   min-height: calc(100vh - 138px);
 }
+
+.ProjectPage h3{ color: var(--navy); font-size: 1.3rem; margin: 32px 0 12px; }
+.TableWrap{ overflow-x: auto; margin-bottom: 24px; }
+.TableWrap table{ width: 100%; border-collapse: collapse; }
+.TableWrap th, .TableWrap td{ border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
+.TableWrap th, .TableWrap tr:nth-child(even){ background-color: var(--tint); }
