@@ -72,6 +72,32 @@
   </table>
 </div>
 
+<h3>Grid Representation and Game Logic</h3>
+<p>
+  I implemented an encoded system from 0000 to 1011 to store square values 0 to 2048.
+  Each square is a 4-bit register that stores a 4-bit binary value, which gets used for merging identical squares,
+  determining valid moves, and identifying a winning square.
+  I created the flip and transpose move logic, which are 2 of the 4 transformations used up, down, left, and right movement.
+  The flip logic flips along a vertical line, while the transpose acts along a diagonal across the grid.
+</p>
+
+<h3>Game State and Valid Moves</h3>
+<p>
+  I created a Game State moore finite state machine that determines what is shown on the VGA display using four states: initialization, win, loss, and play.
+  Each state produces outputs: move_enable and screen_select, responsible for completing a move when the PS/2 keyboard is pressed, and shows the screen associated with the state.
+  It relies on inputs for reset, init, win, and loss from endChecker, which compares each square with adjacent squares to determine a loss and checks for a 2048 square for a win.
+  Additionally, I worked on checking for valid moves and storing an updated grid from new moves. After the transformations are applied with the move controller, the current and updated grids
+  are compared using XOR gates, and a difference between any squares would indicate a successful move.
+</p>
+
+<h3>Grid, Scoring, and Rendering</h3>
+<p>
+  The grid, win, and loss screens are BMP files that are converted to 320x240 MIF files using a program in C. Using a VGA adapter and controller, 
+  the x and y values for each pixel were used in a rendering FSM that displayed the appropriate screen using the game state FSM.
+  The scoring used 16x16 MIF files for digits 0-9, and placed the correct value using a binary coded decimal equivalent of the accumulated score.
+</p>
+
+
 <h3>Challenges and Debugging</h3>
 <p>One of the challenges I worked on was displaying the score correctly on the VGA monitor. The score is stored as a 32-bit binary value, but we wanted to display the decimal equivalent during play, since the binary score would be too large. 
   I converted the binary score into a binary coded decimal (BCD) using the Double Dabble Algorithm, which shifted and added 3 to groups of 4 bits that were >= 5. The algorithm produced a 40-bit BCD score displayed on the monitor.</p>
