@@ -72,6 +72,12 @@
   </table>
 </div>
 
+<h3>Challenges and Debugging</h3>
+<p>One of the challenges I worked on was displaying the score correctly on the VGA monitor. The score is stored as a 32-bit binary value, but we wanted to display the decimal equivalent during play, since the binary score would be too large. 
+  I converted the binary score into a binary coded decimal (BCD) using the Double Dabble Algorithm, which shifted and added 3 to groups of 4 bits that were >= 5. The algorithm produced a 40-bit BCD score displayed on the monitor.</p>
+
+  <p>Another challenge we encountered was distortion and latency when the game was reset. We suspected the issue stemmed from switch/button debouncing. To address this, we added synchronization with 2 D flip-flops for the KEY input.</p>
+
     <div class="Links">
       <a href="https://drive.google.com/file/d/16oQkRXPL3QL2N-bf1URzZ3Dsbr4tZ_DZ/view?usp=sharing" target="_blank">Presentation</a>
     </div>
