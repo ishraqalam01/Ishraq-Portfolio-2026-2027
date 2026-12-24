@@ -33,7 +33,8 @@
   <main class="Wrap ProjectPage">
     <a href="/#projects">&larr; All projects</a>
     <h1>2048 FPGA Game</h1>
-    <img src="/images/fpga-2048-fig1.jpg" alt="FPGA 2048">
+    <video src="/images/2048-demo.mp4" controls playsinline
+  style="width:100%; border-radius:14px; margin-bottom:24px;"></video>
 
     <h3>Overview</h3>
     <p>Tanmay Paramekanti and I created an interactive 2048 FPGA game on the DE1-SoC FPGA Board using Verilog. The game consists of a 4x4 grid, where users move squares with powers of 2 up, down, left, and right. It can be played on a VGA display with a keyboard using the WASD keys to move, and KEY[0] for reset. LEDR[9:6] shows the keys pressed on the keyboard, and LEDR[1:0] shows the game state. Squares with the same value merge into each other and increase the new square value and score by the next power of 2. The objective of the game is to continue shifting the squares until you create a square that has the value 2048! The game is lost when there are no more available moves, and must be reset to play again.</p>
@@ -90,6 +91,8 @@
   are compared using XOR gates, and a difference between any squares would indicate a successful move.
 </p>
 
+<img src="/images/fpga-2048-fig3.jpg" alt="FPGA 2048">
+
 <h3>Grid, Scoring, and Rendering</h3>
 <p>
   The grid, win, and loss screens are BMP files that are converted to 320x240 MIF files using a program in C. Using a VGA adapter and controller, 
@@ -102,11 +105,12 @@
 <p>One of the challenges I worked on was displaying the score correctly on the VGA monitor. The score is stored as a 32-bit binary value, but we wanted to display the decimal equivalent during play, since the binary score would be too large. 
   I converted the binary score into a binary coded decimal (BCD) using the Double Dabble Algorithm, which shifted and added 3 to groups of 4 bits that were >= 5. The algorithm produced a 40-bit BCD score displayed on the monitor.</p>
 
-  <p>Another challenge we encountered was distortion and latency when the game was reset. We suspected the issue stemmed from switch/button debouncing. To address this, we added synchronization with 2 D flip-flops for the KEY input.</p>
+<p>Another challenge we encountered was distortion and latency when the game was reset. We suspected the issue stemmed from switch/button debouncing. To address this, we added synchronization with 2 D flip-flops for the KEY input.</p>
 
-    <div class="Links">
-      <a href="https://drive.google.com/file/d/16oQkRXPL3QL2N-bf1URzZ3Dsbr4tZ_DZ/view?usp=sharing" target="_blank">Presentation</a>
-    </div>
+<!--
+<div class="Links">
+  <a href="https://drive.google.com/file/d/16oQkRXPL3QL2N-bf1URzZ3Dsbr4tZ_DZ/view?usp=sharing" target="_blank">Presentation</a>
+</div> -->
   </main>
 
   <footer>
