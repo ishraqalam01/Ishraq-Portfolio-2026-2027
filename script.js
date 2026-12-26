@@ -22,3 +22,18 @@ highlight();
 links.forEach(link => link.addEventListener('click', () => {
   if (menu.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(menu).hide();
 }));
+
+// Arrow buttons for image sliders
+document.querySelectorAll('.Slider').forEach(slider => {
+  const track = slider.querySelector('.Slides');
+  const [prev, next] = slider.querySelectorAll('button');
+  const update = () => {
+    prev.disabled = track.scrollLeft < 5;
+    next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 5;
+  };
+  prev.addEventListener('click', () => track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' }));
+  next.addEventListener('click', () => track.scrollBy({ left: track.clientWidth, behavior: 'smooth' }));
+  track.addEventListener('scroll', update);
+  window.addEventListener('resize', update);
+  update();
+});

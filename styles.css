@@ -281,3 +281,19 @@ footer .Copyright{
 .TableWrap table{ width: 100%; border-collapse: collapse; }
 .TableWrap th, .TableWrap td{ border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
 .TableWrap th, .TableWrap tr:nth-child(even){ background-color: var(--tint); }
+
+
+.Slider{ display: flex; align-items: center; gap: 12px; margin: 16px 0 32px; }
+.Slides{ flex: 1; min-width: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.Slide{ flex: 0 0 100%; scroll-snap-align: start; text-align: center; margin: 0; }
+.Slider .Slide img{ width: 100%; height: 380px; object-fit: contain; margin: 0; border-radius: 0; }
+.Slide figcaption{ color: var(--muted); font-size: 0.95rem; margin-top: 8px; }
+.Slider button{ flex: none; width: 40px; height: 40px; border: 1px solid var(--navy); border-radius: 50%; background: #ffffff; color: var(--navy); font-size: 26px; line-height: 1; }
+.Slider button:hover{ background: var(--navy); color: #ffffff; }
+.Slider button:disabled{ opacity: 0.3; pointer-events: none; }
+@media (max-width: 700px){ .Slider{ gap: 6px; } .Slider .Slide img{ height: 220px; } .Slider button{ width: 32px; height: 32px; font-size: 22px; } }
+
+/*Draw the slider arrows so they sit exactly in the middle*/
+.Slider button{ display: flex; align-items: center; justify-content: center; padding: 0; font-size: 0; }
+.Slider button::before{ content: ""; width: 9px; height: 9px; border-top: 2px solid; border-right: 2px solid; transform: translateX(-2px) rotate(45deg); }
+.Slider button:first-child::before{ transform: translateX(2px) rotate(-135deg); }
